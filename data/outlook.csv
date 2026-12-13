@@ -1,0 +1,10 @@
+series,actual_2025-26,yoy_2025-26_%,step_index_Jul25,break_flag,momentum_H2vH1,baseline_2026-27,direction_2026-27
+Metro total,90387,0.7,1.043,False,1.069,90387,Upward pressure
+Retail & other theft,29677,-5.4,0.992,False,1.122,29677,Upward pressure
+Property damage,15736,1.6,1.029,False,1.046,15736,Stable
+Serious assault (incl. officers),12015,-3.4,0.929,False,1.048,12015,Stable
+Motor vehicle theft,9778,3.6,1.167,True,1.123,9778,Upward pressure
+Common assault,4954,18.1,1.201,True,1.033,4954,Stable
+Residential burglary,4179,6.6,1.137,True,1.174,4179,Upward pressure
+NE cluster (total),4100,18.2,1.149,True,1.086,4100,Upward pressure
+Playford cluster (total),2714,14.8,0.993,False,1.186,2714,Upward pressure
