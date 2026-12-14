@@ -13,7 +13,7 @@ import streamlit as st
 st.set_page_config(page_title="Metropolitan Adelaide Crime Explorer", layout="wide")
 
 DATA = Path(__file__).parent / "data"
-DEBUG = True                       # set False before deploying
+DEBUG = False                       # set False before deploying
 
 FYS = ['2023-24', '2024-25', '2025-26']
 BASE, PREV, CUR = FYS
@@ -24,11 +24,11 @@ BASE_END = pd.Timestamp('2024-07-01')
 RECLASS_SPLIT = {'Retail theft', 'Other theft'}
 STEP_FLAG = {'Common assault', 'Deception', 'Receive/handle proceeds', 'Harm/endanger persons'}
 
-LINKEDIN_URL = "https://www.linkedin.com/in/your-profile"          # TODO
-GITHUB_URL = "https://github.com/your-username/sa-crime-dashboard"  # TODO
-REPORT_URL = GITHUB_URL + "/blob/main/docs/assessment.pdf"         # TODO
+LINKEDIN_URL = "https://www.linkedin.com/in/jonathan-markey-28b359172/"          # TODO
+GITHUB_URL = "https://github.com/Jmarkey11/SA_Crime_Statistics_Analysis"  # TODO
+REPORT_URL = "https://github.com/Jmarkey11/SA_Crime_Statistics_Analysis/tree/main/notebooks/assessment.pdf"         # TODO
 SOURCE_URL = "https://data.sa.gov.au"
-AUTHOR = "Jon M"                                                    # TODO: how you want to be credited
+AUTHOR = "Jonathan Markey"                                                    # TODO: how you want to be credited
 
 # Map settings
 MAP_CENTER = {"lat": -34.92, "lon": 138.62}
@@ -174,12 +174,10 @@ with st.sidebar:
     st.markdown("### About")
     st.markdown(
         "Recorded offences in metropolitan Adelaide (postcodes 5000–5199), July 2023 to June 2026. "
-        "Sexual offences are excluded because their location is suppressed in the source data. "
-        "Independent work from open data; not a SAPOL product."
     )
     st.markdown(f"**Data:** SAPOL via [data.sa.gov.au]({SOURCE_URL})")
     st.markdown(f"**Full assessment:** [PDF report]({REPORT_URL})")
-    st.markdown(f"**Code:** [GitHub]({GITHUB_URL}) · **Author:** [{AUTHOR}]({LINKEDIN_URL})")
+    st.markdown(f"**Author:** [{AUTHOR}]({LINKEDIN_URL})")
 
 # =====================================================================
 # FILTERED DATA (everything the page needs, before anything is drawn)
@@ -237,7 +235,7 @@ compare_now = [s for s in st.session_state.get('explorer_compare', []) if s != s
 # =====================================================================
 # HEADER + HEADLINE FIGURES
 # =====================================================================
-st.title("Metropolitan Adelaide crime explorer")
+st.title("Metropolitan Adelaide Crime Explorer")
 st.caption(f"Recorded offences {BASE} to {CUR} · Open data · "
            f"[Read the full written assessment]({REPORT_URL})")
 st.markdown(f"**Showing:** {label} · {fy} compared with {cmp}")
@@ -301,7 +299,7 @@ if measure in ("Offences", "Per km²"):
     hover_labels['band'] = measure if measure == "Per km²" else f'Offences {fy}'
     fig = px.choropleth_map(md, color='band', color_discrete_map=cmap,
                             category_orders={'band': order}, **common)
-    map_note = f"Quantile bands: each colour holds about a fifth of suburbs with recorded offences in {fy}."
+    map_note = f"Suburbs are sorted into quantile bands representing the distribution of offences from lowest to highest. {fy}."
 
 elif measure in ("Change (count)", "Change (%)"):
     col = 'chg' if measure == "Change (count)" else 'chg_pct'
@@ -403,7 +401,7 @@ st.dataframe(
         'status': st.column_config.TextColumn("Status (all offences)"),
     },
 )
-st.caption(f"{len(rk):,} suburbs. Search by name or postcode (a postcode can cover several suburbs). "
+st.caption(f"{len(rk):,} suburbs. Search by name or postcode. "
            "Click a column header to sort, or a row to select it.")
 
 # =====================================================================
@@ -457,9 +455,8 @@ with left:
         over = mix[(mix['lq'] >= LQ_FLAG) & (mix['now'] >= LQ_MIN_N)].sort_values('lq', ascending=False)
         if len(over):
             st.caption("Over-represented here compared with metro Adelaide: " +
-                       ", ".join(f"{c} ({v:.1f}×)" for c, v in over['lq'].items()))
-        st.caption("Over-representation: 2.0 means this offence makes up twice as large a share of the suburb's "
-                   "crime as it does across metro Adelaide.")
+                       ", ".join(f"{c} ({v:.2f}×)" for c, v in over['lq'].items()))
+        st.caption("Over-representation: Ratio of offense % in this suburb compared to entire Metro Adelaide area. (e.g., 2× = twice as common in this suburb than across metro Adelaide). ")
 
 with right:
     o1, o2 = st.columns(2)
@@ -567,8 +564,8 @@ with st.expander("Outlook for 2026-27", expanded=False):
 # PLACE-BASED OR DIFFUSE
 # =====================================================================
 st.subheader("Is this offence place-based or diffuse?")
-st.caption("Place-based offences cluster in a few suburbs and suit location-focused tasking. "
-           "Diffuse offences are spread widely and suit offender-focused approaches and prevention.")
+st.caption("Place-based indicates an offence type concentrated in a small number of suburbs, while diffuse indicates an offence type spread widely across many suburbs. "
+           "Location-focused police action suits place-based offences, while offender targeting and broader prevention are more effective for diffuse offences.")
 
 cat_fy = (sub_cat[sub_cat['fy'] == fy]
           .pivot_table(index='suburb', columns='category', values='count', aggfunc='sum', fill_value=0))
@@ -699,8 +696,8 @@ shows a warning when your selection is affected.
   comparison year, because they would be meaningless.
 """)
 
-st.caption(f"Built by {AUTHOR} from SAPOL open data. Independent work; not a SAPOL product and not endorsed by "
-           f"SAPOL. · [GitHub]({GITHUB_URL}) · [LinkedIn]({LINKEDIN_URL}) · [Full assessment (PDF)]({REPORT_URL})")
+st.caption(f"Built by {AUTHOR} from SAPOL open data avaliable at [data.sa.gov.au]({SOURCE_URL}). "
+           f"[GitHub]({GITHUB_URL}) · [LinkedIn]({LINKEDIN_URL}) · [Full assessment (PDF)]({REPORT_URL})")
 
 # =====================================================================
 # DEV DIAGNOSTICS
