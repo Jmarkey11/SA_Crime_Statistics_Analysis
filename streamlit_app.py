@@ -24,11 +24,11 @@ BASE_END = pd.Timestamp('2024-07-01')
 RECLASS_SPLIT = {'Retail theft', 'Other theft'}
 STEP_FLAG = {'Common assault', 'Deception', 'Receive/handle proceeds', 'Harm/endanger persons'}
 
-LINKEDIN_URL = "https://www.linkedin.com/in/jonathan-markey-28b359172/"          # TODO
-GITHUB_URL = "https://github.com/Jmarkey11/SA_Crime_Statistics_Analysis"  # TODO
-REPORT_URL = "https://github.com/Jmarkey11/SA_Crime_Statistics_Analysis/tree/main/notebooks/assessment.pdf"         # TODO
+LINKEDIN_URL = "https://www.linkedin.com/in/jonathan-markey-28b359172/"
+GITHUB_URL = "https://github.com/Jmarkey11/SA_Crime_Statistics_Analysis"
+REPORT_URL = "https://github.com/Jmarkey11/SA_Crime_Statistics_Analysis/blob/main/docs/assessment.pdf"
 SOURCE_URL = "https://data.sa.gov.au"
-AUTHOR = "Jonathan Markey"                                                    # TODO: how you want to be credited
+AUTHOR = "Jonathan Markey"
 
 # Map settings
 MAP_CENTER = {"lat": -34.92, "lon": 138.62}
