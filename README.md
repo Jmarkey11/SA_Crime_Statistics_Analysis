@@ -3,6 +3,7 @@
 An interactive tool for exploring recorded crime in metropolitan Adelaide, July 2023 to June 2026, built from SAPOL open data.
 
 **Live app:** [adelaide-crime-explorer.streamlit.app](https://adelaide-crime-explorer.streamlit.app)
+
 **Written assessment:** [docs/assessment.pdf](docs/assessment.pdf)
 
 ![Dashboard screenshot](docs/screenshot.png)
