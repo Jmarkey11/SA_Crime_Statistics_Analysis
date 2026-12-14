@@ -662,7 +662,7 @@ compared with like.
 | What comes next? | Seasonal baseline plus within-year momentum, adjusted for seasonality |
 
 The analysis was done in Python (pandas, geopandas, PySAL, statsmodels). The full method and code are in the
-[GitHub repository]({GITHUB_URL}), and the written assessment is in the [PDF report]({REPORT_URL}).
+[GitHub repository]({GITHUB_URL}), and the written assessment is in the [PDF report]({REPORT_URL}). Claude (Anthropic) was used for coding support and verification; all analytical decisions and findings belong to the author.
 """)
 
 with tab_limits:
